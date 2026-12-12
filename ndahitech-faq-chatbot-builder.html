@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NdahiTech FAQ Chatbot Builder</title>
+<style>
+:root{--navy:#10283d;--teal:#159a83;--ink:#203447;--muted:#68798a;--paper:#f5f8fb;--line:#e1e8ee}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,Segoe UI,Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line)}.top,.wrap{width:min(1120px,94%);margin:auto}.top{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:1.25rem;font-weight:900;color:var(--navy)}.brand span{color:var(--teal)}a{color:var(--muted);text-decoration:none;font-weight:700}
+.wrap{margin:28px auto 50px}.hero{background:linear-gradient(120deg,#10283d,#15536a);color:white;padding:28px;border-radius:17px;margin-bottom:20px}.hero small{color:#83e4cf;font-weight:800;letter-spacing:.12em}.hero h1{font-size:2.2rem;line-height:1.1;margin:8px 0}.hero p{color:#dce9ef;margin:0}
+.notice{background:#fff8e8;border:1px solid #f0dfb7;color:#72551d;padding:12px;border-radius:10px;margin:16px 0}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 7px 22px #10283d08}h2{font-size:1.15rem;margin:0 0 12px;color:var(--navy)}
+label{display:block;font-weight:750;margin:12px 0 5px;font-size:.87rem}input,textarea{width:100%;padding:11px;border:1px solid #cfd9e1;border-radius:9px;font:inherit}textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:9px;background:var(--teal);color:white;padding:10px 14px;font:inherit;font-weight:750;cursor:pointer}.secondary{background:#eaf1f4;color:var(--navy)}.danger{background:#fff0f0;color:#b84444}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.small{font-size:.8rem;color:var(--muted)}
+.faq{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}.faq strong{color:var(--navy)}.faq p{white-space:pre-wrap;color:var(--muted);margin:5px 0}.empty{text-align:center;padding:18px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;margin-top:12px}
+.chat{height:380px;border:1px solid var(--line);border-radius:11px;overflow:hidden;display:flex;flex-direction:column;background:#f7fafb}.chathead{background:var(--navy);color:white;padding:12px;font-weight:800}.messages{padding:12px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:9px}.msg{max-width:88%;padding:10px 12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}.bot{background:white;border:1px solid var(--line);align-self:flex-start}.user{background:#dff8f1;align-self:flex-end}.chatinput{display:flex;gap:8px;padding:9px;background:white;border-top:1px solid var(--line)}.chatinput input{flex:1;min-width:0}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.82rem}@media(max-width:760px){.layout{grid-template-columns:1fr}.top{padding:12px 0;align-items:flex-start;flex-direction:column}.chat{height:340px}}
+</style></head><body>
+<header><div class="top"><div class="brand">NDAHI<span>TECH</span></div><a href="ndahitech.html">← Back to NdahiTech</a></div></header>
+<main class="wrap">
+<section class="hero"><small>FREE BUSINESS TOOL · VERSION 1</small><h1>FAQ Chatbot Builder</h1><p>Create answers to common customer questions and test your simple FAQ assistant. No coding or paid API required.</p></section>
+<div class="notice"><b>Important:</b> This version runs in your browser and saves FAQs on this device. It is not yet connected to WhatsApp, a live website chat widget, or cloud storage.</div>
+<div class="layout">
+<section class="panel"><h2 id="formTitle">＋ Add a question and answer</h2>
+<form id="faqForm"><input type="hidden" id="editId"><label for="question">Customer question</label><input id="question" maxlength="180" required placeholder="e.g. What are your opening hours?">
+<label for="answer">Your answer</label><textarea id="answer" maxlength="1200" required placeholder="Write a clear answer customers should receive..."></textarea>
+<div class="actions"><button id="saveBtn">Save FAQ</button><button class="secondary" type="button" id="cancelBtn" hidden>Cancel edit</button></div></form>
+<div class="actions"><button class="secondary" type="button" id="exportBtn">Export FAQ backup</button><button class="secondary" type="button" id="importBtn">Import FAQ backup</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+<p class="small">Export a backup before changing devices or clearing browser data.</p>
+<h2 style="margin-top:24px">Your FAQs <span id="count" class="small">(0)</span></h2><div id="faqList"></div></section>
+<section class="panel"><h2>Test your chatbot</h2><p class="small">Ask a question similar to one of your saved FAQs.</p>
+<div class="chat"><div class="chathead">NdahiTech Assistant</div><div class="messages" id="messages" aria-live="polite"><div class="msg bot">Hello! 👋 Welcome. Ask me a question and I’ll try to help.</div></div>
+<form class="chatinput" id="chatForm"><input id="chatQuestion" maxlength="300" placeholder="Type a customer question..." required><button>Send</button></form></div>
+<div class="actions"><button class="secondary" type="button" id="resetChat">Reset chat</button></div></section>
+</div></main><footer>© <span id="year"></span> NdahiTech · A Ndahi Digital Ecosystem project</footer>
+<script>
+const KEY='ndahitech_faq_builder_v1', $=id=>document.getElementById(id);let faqs=[];
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(faqs));render()}
+function render(){$('count').textContent='('+faqs.length+')';$('faqList').innerHTML=faqs.length?faqs.map(f=>`<article class="faq"><strong>${esc(f.question)}</strong><p>${esc(f.answer)}</p><div class="actions"><button class="secondary" type="button" data-edit="${esc(f.id)}">Edit</button><button class="danger" type="button" data-del="${esc(f.id)}">Delete</button></div></article>`).join(''):'<div class="empty">No FAQs yet. Add your first question above.</div>'}
+function resetForm(){$('faqForm').reset();$('editId').value='';$('formTitle').textContent='＋ Add a question and answer';$('saveBtn').textContent='Save FAQ';$('cancelBtn').hidden=true}
+$('faqForm').onsubmit=e=>{e.preventDefault();let q=$('question').value.trim(),a=$('answer').value.trim(),old=$('editId').value;if(!q||!a)return;if(old){let f=faqs.find(x=>x.id===old);if(f){f.question=q;f.answer=a}}else faqs.unshift({id:id(),question:q,answer:a});save();resetForm()};
+$('cancelBtn').onclick=resetForm;
+$('faqList').onclick=e=>{let ed=e.target.closest('[data-edit]'),del=e.target.closest('[data-del]');if(ed){let f=faqs.find(x=>x.id===ed.dataset.edit);if(!f)return;$('editId').value=f.id;$('question').value=f.question;$('answer').value=f.answer;$('formTitle').textContent='Edit FAQ';$('saveBtn').textContent='Update FAQ';$('cancelBtn').hidden=false}if(del){let f=faqs.find(x=>x.id===del.dataset.del);if(f&&confirm('Delete this FAQ?')){faqs=faqs.filter(x=>x.id!==f.id);save();if($('editId').value===f.id)resetForm()}}};
+$('exportBtn').onclick=()=>{let b=new Blob([JSON.stringify({app:'NdahiTech FAQ Builder',version:1,faqs},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ndahitech-faq-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text()),arr=Array.isArray(d)?d:d.faqs;if(!Array.isArray(arr))throw 0;let add=arr.filter(x=>x&&typeof x.question==='string'&&typeof x.answer==='string').map(x=>({id:id(),question:x.question.slice(0,180),answer:x.answer.slice(0,1200)}));if(!add.length)throw 0;if(confirm('Import '+add.length+' FAQs? They will be added to existing FAQs.')){faqs.push(...add);save()}}catch(x){alert('Please choose a valid NdahiTech FAQ backup.')}e.target.value=''};
+function msg(t,w){let d=document.createElement('div');d.className='msg '+w;d.textContent=t;$('messages').appendChild(d);$('messages').scrollTop=$('messages').scrollHeight}
+function words(s){return s.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w=>w.length>2&&!['what','when','where','which','does','your','you','are','the','for','and','how','can','could','would','please','tell','about'].includes(w))}
+function answer(q){if(!faqs.length)return 'I do not have any answers yet. Please add FAQs in the builder first.';let qw=words(q),best=null,score=0;for(let f of faqs){let fw=[...new Set(words(f.question))],s=fw.filter(w=>qw.includes(w)).length/Math.max(1,fw.length);if(q.toLowerCase().includes(f.question.toLowerCase())||f.question.toLowerCase().includes(q.toLowerCase()))s=Math.max(s,.95);if(s>score){score=s;best=f}}return best&&score>=.34?best.answer:'Sorry, I do not have a clear answer for that yet. Please contact the business directly or add this question to the FAQ list.'}
+$('chatForm').onsubmit=e=>{e.preventDefault();let q=$('chatQuestion').value.trim();if(!q)return;msg(q,'user');msg(answer(q),'bot');$('chatQuestion').value=''};
+$('resetChat').onclick=()=>$('messages').innerHTML='<div class="msg bot">Hello! 👋 Welcome. Ask me a question and I’ll try to help.</div>';
+$('year').textContent=new Date().getFullYear();try{let d=JSON.parse(localStorage.getItem(KEY)||'[]');faqs=Array.isArray(d)?d:[]}catch(e){}render();
+</script></body></html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ndahi Youth helps young Nigerians learn, connect, grow and discover opportunities.">
+  <title>Ndahi Youth | Learn. Connect. Grow.</title>
+  <style>
+    :root{--navy:#142b4a;--blue:#2463a6;--green:#18a477;--ink:#172536;--muted:#617184;--paper:#f5f8fc;--line:#e2e9f1;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:10}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);font-size:1.2rem}
+    .mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--green));display:grid;place-items:center;color:#fff;font-weight:900}
+    .links{display:flex;gap:24px;align-items:center;font-size:.94rem;color:#42546a}.links a:hover{color:var(--green)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:10px;background:var(--green);color:#fff;font-weight:700;border:0;cursor:pointer}
+    .btn.secondary{background:#eaf2fb;color:var(--navy)}.menu{display:none;background:none;border:0;font-size:1.5rem}
+    .hero{background:radial-gradient(circle at 85% 15%,#d9f5eb 0,transparent 28%),linear-gradient(135deg,#f4f8fd,#fff 65%);padding:82px 0 74px}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}.eyebrow{display:inline-block;padding:7px 12px;border-radius:30px;background:#e4f5ef;color:#08764f;font-weight:700;font-size:.82rem}
+    h1{font-size:clamp(2.5rem,5vw,4.6rem);line-height:1.06;letter-spacing:-.045em;color:var(--navy);margin:18px 0}
+    .lead{font-size:1.13rem;color:var(--muted);max-width:610px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .note{font-size:.86rem;color:var(--muted);margin-top:16px}.visual{background:var(--navy);border-radius:26px;padding:25px;color:white;box-shadow:0 24px 60px #142b4a25;position:relative;overflow:hidden}
+    .visual:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#18a47733;right:-70px;top:-70px}
+    .visual h3{font-size:1.35rem;margin:0 0 6px;position:relative;z-index:1}.visual p{color:#c7d6e7;margin:0 0 20px;position:relative;z-index:1}
+    .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1}.mini{padding:16px;border-radius:15px;background:#ffffff12;border:1px solid #ffffff20}.mini b{display:block;font-size:1rem}.mini span{font-size:.82rem;color:#c7d6e7}
+    section{padding:72px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 36px}.section-head h2{font-size:clamp(1.8rem,3vw,2.6rem);color:var(--navy);line-height:1.15;margin:0 0 12px}.section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{border:1px solid var(--line);border-radius:18px;padding:24px;background:white;box-shadow:0 8px 24px #142b4a08}.ico{width:46px;height:46px;border-radius:13px;background:#eaf4fb;display:grid;place-items:center;font-size:1.35rem;margin-bottom:16px}.card h3{margin:0 0 7px;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:.94rem}
+    .soft{background:var(--paper)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step{padding:22px;border-radius:16px;background:#fff;border:1px solid var(--line)}.num{font-weight:800;color:var(--green);font-size:.85rem;letter-spacing:.08em}
+    .cta{background:linear-gradient(120deg,var(--navy),#234d75);color:#fff;border-radius:24px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:24px}.cta h2{font-size:2rem;line-height:1.15;margin:0 0 8px}.cta p{color:#d1deeb;margin:0}
+    footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    @media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:30px}.cards{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.links{display:none}.menu{display:block}.cta{display:block}.cta .btn{margin-top:20px}}
+    @media(max-width:520px){.hero{padding:58px 0}.cards{grid-template-columns:1fr}.nav{height:64px}.cta{padding:28px}.mini-grid{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="mark">N</span><span>Ndahi Youth</span></a>
+    <nav class="links" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#areas">Explore</a><a href="#how">How it works</a><a href="#join">Join us</a>
+    </nav>
+    <a class="btn" href="#join">Get started</a>
+    <button class="menu" aria-label="Menu" onclick="document.querySelector('.links').style.display=document.querySelector('.links').style.display==='flex'?'none':'flex'">☰</button>
+  </div>
+</header>
+<main>
+  <section class="hero" id="about">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">A community for young Nigerians</span>
+        <h1>Your next step starts <span style="color:var(--green)">here.</span></h1>
+        <p class="lead">A place for students, graduates and young professionals to learn useful skills, find opportunities, build confidence and grow together.</p>
+        <div class="actions"><a class="btn" href="#join">Explore Ndahi Youth</a><a class="btn secondary" href="#areas">Discover what’s inside</a></div>
+        <p class="note">Designed for learning, career growth and meaningful connections.</p>
+      </div>
+      <div class="visual">
+        <h3>Learn. Connect. Grow.</h3><p>Move forward with resources, opportunities and a supportive community.</p>
+        <div class="mini-grid">
+          <div class="mini"><b>📚 Learn</b><span>Study resources and quizzes</span></div>
+          <div class="mini"><b>💼 Discover</b><span>Jobs and scholarships</span></div>
+          <div class="mini"><b>🚀 Build</b><span>Practical skills and confidence</span></div>
+          <div class="mini"><b>🤝 Connect</b><span>Peer support and mentorship</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="areas">
+    <div class="wrap">
+      <div class="section-head"><h2>One community. Many ways to grow.</h2><p>Ndahi Youth brings important parts of the student-to-career journey together in one place.</p></div>
+      <div class="cards">
+        <article class="card"><div class="ico">📖</div><h3>Learning Centre</h3><p>Study notes, revision resources, practice questions and learning support.</p></article>
+        <article class="card"><div class="ico">💼</div><h3>Career Centre</h3><p>CV guidance, cover letters, interview preparation and career direction.</p></article>
+        <article class="card"><div class="ico">🎯</div><h3>Opportunities</h3><p>Discover jobs, internships, scholarships and volunteering opportunities.</p></article>
+        <article class="card"><div class="ico">💻</div><h3>Skills Academy</h3><p>Explore digital, professional and entrepreneurial skills for the future.</p></article>
+        <article class="card"><div class="ico">🤝</div><h3>Youth Community</h3><p>Share experiences, ask questions and learn alongside other young people.</p></article>
+        <article class="card"><div class="ico">📈</div><h3>My Progress</h3><p>Keep track of learning goals, saved resources and career activities.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="soft" id="how">
+    <div class="wrap">
+      <div class="section-head"><h2>A simple journey forward</h2><p>Start where you are. Take one useful step at a time.</p></div>
+      <div class="steps">
+        <div class="step"><div class="num">STEP 01</div><h3>Create your profile</h3><p>Tell us whether you are a student, graduate, job seeker or young professional.</p></div>
+        <div class="step"><div class="num">STEP 02</div><h3>Explore and participate</h3><p>Find learning resources, career guidance and opportunities that match your goals.</p></div>
+        <div class="step"><div class="num">STEP 03</div><h3>Keep growing</h3><p>Build skills, connect with others and take practical steps towards your future.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="join">
+    <div class="wrap">
+      <div class="cta">
+        <div><h2>Build your next chapter with us.</h2><p>Ndahi Youth is being developed. Join the journey and help shape a useful platform for young Nigerians.</p></div>
+        <a class="btn" href="mailto:hello@ndahiyouth.org?subject=Ndahi%20Youth%20Early%20Interest">Express interest</a>
+      </div>
+      <p class="note">This is the first public website preview. Member registration, accounts, saved progress and community features are not active yet. The contact email is a temporary placeholder and should be replaced with an address you control before launch.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><span><strong>Ndahi Youth</strong> — Learn. Connect. Grow. Get Opportunities.</span><span>Part of the Ndahi ecosystem · © 2026</span></div></footer>
+</body>
+</html>
